@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import {
-  NextImage as ContentSdkImage,
+  TanstackImage as ContentSdkImage,
   Link as ContentSdkLink,
   Text as ContentSdkText,
 } from '@sitecore-content-sdk/tanstack';

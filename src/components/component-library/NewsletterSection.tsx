@@ -1,6 +1,6 @@
 import { Button } from 'shadcn/components/ui/button';
 import {
-  NextImage as ContentSdkImage,
+  TanstackImage as ContentSdkImage,
   RichText as ContentSdkRichText,
   Text as ContentSdkText,
   ImageField,

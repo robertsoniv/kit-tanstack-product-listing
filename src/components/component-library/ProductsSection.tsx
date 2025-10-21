@@ -1,5 +1,5 @@
 import {
-  NextImage as ContentSdkImage,
+  TanstackImage as ContentSdkImage,
   Link as ContentSdkLink,
   Text as ContentSdkText,
 } from '@sitecore-content-sdk/tanstack';
