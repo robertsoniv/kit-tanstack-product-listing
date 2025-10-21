@@ -26,3 +26,12 @@ export function createRouter() {
     queryClient
   );
 }
+
+let router: ReturnType<typeof createRouter> | undefined;
+
+export function getRouter() {
+  if (!router) {
+    router = createRouter();
+  }
+  return router;
+}

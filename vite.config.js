@@ -3,6 +3,7 @@ import { defineConfig } from 'vite';
 import tsConfigPaths from 'vite-tsconfig-paths'
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 import viteReact from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
 
 /**
  * @type {import('vite').UserConfig}
@@ -13,6 +14,7 @@ export default defineConfig({
 
   // React plugin with strict mode equivalent
   plugins: [
+    tailwindcss(),
     tsConfigPaths(),
     tanstackStart(),
     // react's vite plugin must come after start's vite plugin
@@ -27,6 +29,37 @@ export default defineConfig({
       '@sass': resolve(__dirname, './src/assets/sass'),
       '@fontawesome': resolve(__dirname, './node_modules/font-awesome'),
     },
+    dedupe: ['react', 'react-dom', '@sitecore-feaas/clientside', '@sitecore-cloudsdk/core', '@sitecore-cloudsdk/events'],
+    extensions: ['.mjs', '.js', '.mts', '.ts', '.jsx', '.tsx', '.json'],
+  },
+
+  // Optimize dependencies for proper CommonJS handling
+  optimizeDeps: {
+    include: [
+      '@sitecore-content-sdk/core',
+      '@sitecore-content-sdk/react',
+      '@sitecore-content-sdk/tanstack',
+    ],
+  },
+
+  // SSR configuration for linked packages
+  ssr: {
+    noExternal: [
+      '@sitecore-content-sdk/tanstack',
+      '@sitecore-content-sdk/core',
+      '@sitecore-content-sdk/react',
+      '@sitecore-cloudsdk/core',
+      '@sitecore-cloudsdk/events',
+      '@sitecore-cloudsdk/utils',
+      '@sitecore-cloudsdk/personalize',
+      '@sitecore-cloudsdk/core/layout',
+      '@sitecore-cloudsdk/core/client',
+      '@sitecore-cloudsdk/core/server',
+      '@sitecore-cloudsdk/core/browser',
+      '@sitecore-cloudsdk/core/utils',
+      '@sitecore-cloudsdk/core/personalize',
+      '@sitecore-cloudsdk/core/lazy',
+    ],
   },
 
   // CSS preprocessing (equivalent to sassOptions)
@@ -61,15 +94,6 @@ export default defineConfig({
   // Build configuration (merged from both build sections)
   build: {
     outDir: process.env.VITE_DIST_DIR || 'dist',
-    // Custom rollup options (equivalent to webpack customization)
-    rollupOptions: {
-      // Note: The webpack component-props-loader functionality would need to be
-      // handled differently in Vite - this might require a custom plugin
-      external: (id) => {
-        // Handle externals similar to Next.js webpack externals
-        return id.includes('node_modules');
-      },
-    },
   },
 
   // Define global constants
